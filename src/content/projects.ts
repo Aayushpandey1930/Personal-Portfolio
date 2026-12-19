@@ -12,6 +12,11 @@ export type Project = {
   tagline: string;
   category: string;
   context: string;
+  overview?: {
+    facts: { label: string; value: string }[];
+    context: string;
+    feature: string;
+  };
   summary: string;
   tags: string[];
   visual: ProjectVisual;
@@ -34,20 +39,37 @@ export const projects: Project[] = [
     category: "Travel platform · Product design & development",
     context: "Featured project",
     summary:
-      "A travel planning platform designed to help travellers discover destinations, explore curated itineraries and plan trips through a responsive interface.",
+      "A travel-tech concept designed to make travel affordable, trustworthy, and stress-free by helping travellers discover hidden gems, explore authentic local experiences, and plan meaningful journeys through a user-centric platform built around the idea of “Locals to Vocals.”",
     tags: ["Product design", "React", "TypeScript", "Travel planning"],
     visual: "touraddict",
+    overview: {
+      facts: [
+        { label: "Project", value: "TourAddict" },
+        { label: "Category", value: "Travel-Tech / Product Design" },
+        { label: "Type", value: "Featured Project" },
+        { label: "Focus", value: "Travel Discovery, User Experience & Product Ideation" },
+        { label: "Status", value: "In development" },
+      ],
+      context: "A travel-tech concept focused on affordable travel, trusted recommendations, and discovering hidden local experiences.",
+      feature: "A user-centric travel discovery platform connecting travellers with local gems and personalized travel experiences.",
+    },
     caseStudy: {
       problem:
-        "Travellers need a clear way to discover destinations and compare trip options while planning their next journey.",
+        "Travel planning often becomes complicated due to scattered information, expensive travel packages, unreliable recommendations, and limited awareness of hidden destinations. Travellers need a simpler way to discover affordable destinations and authentic local experiences.",
       approach:
-        "The interface combines destination discovery, trip details and a travel planner with responsive layouts and clear navigation.",
-      role: null,
-      process: ["Organize destination and itinerary information", "Design responsive discovery cards", "Build a trip planner with destination, date and guest inputs"],
-      stack: ["React", "TypeScript", "Tailwind CSS", "TanStack Start"],
-      outcomes: null,
+        "TourAddict is a travel-tech product concept designed around four core principles: Affordable, Trustable, Stress-Free, and Locals to Vocals. The idea is to create a centralized travel discovery experience that helps users explore destinations, discover hidden gems, and access authentic local recommendations.",
+      role:
+        "I worked on the product concept, ideation, feature planning, and user experience direction. My focus was understanding travellers' challenges, defining the product vision, and identifying features that could make travel discovery more convenient and engaging.",
+      process: [
+        "Identify user pain points and explore existing travel experiences.",
+        "Brainstorm solutions and define the product's unique value proposition.",
+        "Plan core features with an emphasis on accessibility, simplicity, affordability, and user trust.",
+      ],
+      stack: ["React", "TypeScript", "Tailwind CSS", "Figma (UI/UX Design)"],
+      outcomes:
+        "The project resulted in a clearly defined travel-tech product concept with a user-centric vision. TourAddict aims to bridge the gap between travellers and local experiences while encouraging affordable tourism, hidden-gem discovery, and more personalized travel planning.",
     },
-    links: [{ label: "Live demo", url: null }],
+    links: [{ label: "Live Demo", url: null }, { label: "Source Code", url: null }],
   },
   {
     slug: "community-hero",

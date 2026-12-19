@@ -181,24 +181,37 @@ function AtAGlance({ project }: { project: Project }) {
     <aside className="reveal self-start rounded-2xl border bg-surface p-6 lg:sticky lg:top-32">
       <p className="label-mono text-primary">At a glance</p>
       <dl className="mt-5 space-y-5 text-[14px]">
-        <div>
-          <dt className="label-mono text-muted-foreground">Context</dt>
-          <dd className="mt-1 text-foreground">{project.context}</dd>
-        </div>
+        {project.overview ? (
+          <>
+            {project.overview.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="label-mono text-muted-foreground">{fact.label}</dt>
+                <dd className="mt-1 text-foreground">{fact.value}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="label-mono text-muted-foreground">Context</dt>
+              <dd className="mt-1 leading-relaxed text-foreground">{project.overview.context}</dd>
+            </div>
+            <div>
+              <dt className="label-mono text-muted-foreground">Featured Project</dt>
+              <dd className="mt-1 leading-relaxed text-foreground">{project.overview.feature}</dd>
+            </div>
+          </>
+        ) : (
+          <div>
+            <dt className="label-mono text-muted-foreground">Context</dt>
+            <dd className="mt-1 text-foreground">{project.context}</dd>
+          </div>
+        )}
         <div>
           <dt className="label-mono text-muted-foreground">Stack & tools</dt>
           <dd className="mt-2">
             {project.caseStudy.stack ? (
-              <ul className="flex flex-wrap gap-2">
-                {project.caseStudy.stack.map((s) => (
-                  <li key={s}>
-                    <Tag className="bg-card">{s}</Tag>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ComingSoon />
-            )}
+              <span className="flex flex-wrap gap-2">
+                {project.caseStudy.stack.map((s) => <Tag key={s} className="bg-card">{s}</Tag>)}
+              </span>
+            ) : <ComingSoon />}
           </dd>
         </div>
         <div>
@@ -210,19 +223,12 @@ function AtAGlance({ project }: { project: Project }) {
                 return (
                   <li key={l.label} className="border-b last:border-b-0">
                     {href ? (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-between py-2.5 text-foreground hover:text-primary"
-                      >
-                        {l.label}
-                        <ArrowUpRight aria-hidden className="size-4" />
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between py-2.5 text-foreground hover:text-primary">
+                        {l.label}<ArrowUpRight aria-hidden className="size-4" />
                       </a>
                     ) : (
                       <span aria-disabled="true" className="flex items-center justify-between py-2.5 text-muted-foreground">
-                        {l.label}
-                        <span className="label-mono text-subtle-foreground">Coming soon</span>
+                        {l.label}<span className="label-mono text-subtle-foreground">Coming soon</span>
                       </span>
                     )}
                   </li>
@@ -231,6 +237,12 @@ function AtAGlance({ project }: { project: Project }) {
             </ul>
           </dd>
         </div>
+        {project.overview && (
+          <div>
+            <dt className="label-mono text-muted-foreground">Case Study</dt>
+            <dd className="mt-1 text-foreground">Available on Portfolio</dd>
+          </div>
+        )}
       </dl>
     </aside>
   );
