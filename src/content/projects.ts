@@ -28,56 +28,26 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "bigquery-release-notes",
-    title: "BigQuery Release Notes",
-    tagline: "Every update, one calm feed.",
-    category: "Web app · Python & Flask",
-    context: "5-Day AI Agents Intensive",
-    summary:
-      "A web app built during the 5-Day AI Agents Intensive course that turns the BigQuery release-notes feed into a fast, searchable reading experience.",
-    tags: ["Python", "Flask", "JavaScript", "RSS", "Caching"],
-    visual: "bigquery",
-    caseStudy: {
-      problem:
-        "BigQuery release notes are published as a long feed. This project explores a quicker, calmer way to browse and search through them.",
-      approach:
-        "A Python Flask backend fetches and parses the RSS feed and caches the results, while a lightweight vanilla HTML, CSS and JavaScript frontend handles live search and a dark / light reading mode.",
-      role: "Built during the 5-Day AI Agents Intensive course — backend, frontend and interface.",
-      process: [
-        "Parse the official release-notes RSS feed on the server",
-        "Cache parsed results to avoid refetching on every request",
-        "Add live, as-you-type search across updates",
-        "Design a readable layout with a dark / light mode toggle",
-      ],
-      stack: ["Python", "Flask", "HTML", "CSS", "JavaScript", "RSS parsing"],
-      outcomes: null,
-    },
-    links: [
-      { label: "Source code", url: null },
-      { label: "Live demo", url: null },
-    ],
-  },
-  {
     slug: "touraddict",
     title: "TourAddict",
     tagline: "Find the hidden gems.",
-    category: "Product concept · Travel & hospitality",
-    context: "Startup concept",
+    category: "Travel platform · Product design & development",
+    context: "Featured project",
     summary:
-      "A sustainable and affordable travel concept focused on local hidden gems, trust, and stress-free experiences.",
-    tags: ["Startup concept", "Sustainable travel", "Product thinking", "Hospitality"],
+      "A travel planning platform designed to help travellers discover destinations, explore curated itineraries and plan trips through a responsive interface.",
+    tags: ["Product design", "React", "TypeScript", "Travel planning"],
     visual: "touraddict",
     caseStudy: {
       problem:
-        "Planning an affordable, responsible trip often means sifting through crowded listings and uncertain reviews and missing the local places that make a journey memorable.",
+        "Travellers need a clear way to discover destinations and compare trip options while planning their next journey.",
       approach:
-        "TourAddict is shaped around three ideas: surfacing local hidden gems, building trust, and keeping the experience stress-free and affordable.",
+        "The interface combines destination discovery, trip details and a travel planner with responsive layouts and clear navigation.",
       role: null,
-      process: null,
-      stack: null,
+      process: ["Organize destination and itinerary information", "Design responsive discovery cards", "Build a trip planner with destination, date and guest inputs"],
+      stack: ["React", "TypeScript", "Tailwind CSS", "TanStack Start"],
       outcomes: null,
     },
-    links: [{ label: "Concept deck", url: null }],
+    links: [{ label: "Live demo", url: null }],
   },
   {
     slug: "community-hero",

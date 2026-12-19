@@ -88,35 +88,26 @@ function BigQuery() {
 
 function TourAddict() {
   return (
-    <div className="absolute inset-0 grid place-items-center bg-tint-mist">
-      <div className="relative h-[86%] w-[84%] overflow-hidden rounded-[1.2cqw]">
-        <img
-          src={tourImage}
-          alt=""
-          width={1280}
-          height={800}
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-overlay via-transparent to-transparent" />
-        <div className="relative flex h-full flex-col p-[3.4cqw] text-on-photo">
-          <div className="flex items-center justify-between">
-            <span className="text-[max(9px,2.6cqw)] font-semibold tracking-tight">touraddict</span>
-            <span className="text-[max(6px,1.6cqw)] opacity-90">Stays · Experiences · Stories</span>
-          </div>
-          <p className="mt-[5cqw] text-[7cqw] font-medium leading-[1.02] tracking-tight">
-            Find the
-            <br />
-            hidden gems.
-          </p>
-          <p className="mt-[2cqw] text-[max(7px,1.8cqw)] opacity-90">Travel lighter. Stay local. ↗</p>
-        </div>
+    <div className="absolute inset-0 overflow-hidden bg-ink">
+      <img
+        src={tourImage}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
+      <div className="absolute inset-x-[5%] top-[7%] flex items-center justify-between rounded-full bg-white/15 px-[3cqw] py-[1.5cqw] text-white backdrop-blur-md">
+        <span className="text-[3cqw] font-semibold tracking-tight">TourAddict</span>
+        <span className="font-mono text-[max(8px,1.4cqw)] uppercase tracking-wider">Travel platform</span>
+      </div>
+      <div className="absolute inset-x-[6%] bottom-[8%] text-white">
+        <p className="font-serif text-[8cqw] italic leading-none">Find the hidden gems.</p>
+        <p className="mt-[1.5cqw] text-[max(9px,2cqw)] text-white/85">Discover destinations · Plan your trip</p>
       </div>
     </div>
   );
 }
-
 function Community() {
   const items = [
     { label: "Streetlight", status: "Reported" },

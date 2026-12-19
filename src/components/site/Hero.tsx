@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-import heroImage from "@/assets/hero-workspace.jpg";
+import heroImage from "@/assets/hero-portrait-clean.png";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -26,10 +26,10 @@ export function Hero() {
             </p>
 
             <h1 id="hero-title" className="mt-7 text-foreground">
-              <span className="display-sans block text-[42px] sm:text-[60px] lg:text-[76px] xl:text-[86px]">
+              <span className="display-sans font-bold block text-[42px] sm:text-[60px] lg:text-[76px] xl:text-[86px]">
                 Hi, I’m Aayush Pandey.
               </span>
-              <span className="display-serif mt-1 block text-[48px] text-primary sm:text-[68px] lg:text-[86px] xl:text-[98px]">
+              <span className="display-serif font-medium mt-1 block text-[48px] text-primary sm:text-[68px] lg:text-[86px] xl:text-[98px]">
                 I turn curiosity
                 <br />
                 into things.
@@ -61,15 +61,15 @@ export function Hero() {
             </div>
           </div>
 
-          <figure className="hero-image aspect-[420/455] w-full rounded-2xl object-cover">
+          <figure className="hero-image w-full rounded-2xl">
             <img
-              src="/profile.png.png"
-              alt="Aayush Pandey"
-              width={1024}
-              height={1120}
+              src={heroImage}
+              alt="Illustrated portrait of Aayush Pandey"
+              width={1728}
+              height={2304}
               fetchPriority="high"
               decoding="async"
-              className="aspect-[420/455] w-full rounded-2xl object-cover"
+              className="block h-auto w-full rounded-2xl object-contain"
             />
             <figcaption className="label-mono flex items-center justify-center px-2 py-2 text-[10px] text-foreground/80">
               <span>A little space for big ideas.</span>
