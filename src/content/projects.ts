@@ -98,24 +98,38 @@ export const projects: Project[] = [
   {
     slug: "sooch",
     title: "Sooch",
-    tagline: "Research first. Then the story.",
-    category: "Editorial · Visual storytelling",
-    context: "Instagram project",
-    summary:
-      "An investigative and current-affairs editorial project on Instagram covering Indian news built on careful research, verification, and visual storytelling.",
-    tags: ["Research", "Fact verification", "Graphic design", "Storytelling"],
+    tagline: "Think Beyond the Headline.",
+    category: "Digital Media / Editorial",
+    context: "Independent Instagram Page",
+    summary: "An evidence-led editorial platform making current affairs, history, research and economic developments easier to understand through informative visual content.",
+    tags: ["Research", "Fact-checking", "Visual Storytelling"],
     visual: "sooch",
-    caseStudy: {
-      problem:
-        "Current affairs move fast and misinformation moves faster. Sooch aims to slow down, check the facts, and explain stories clearly.",
-      approach:
-        "Each post starts with research and source verification, then becomes a visual story designed to be read and understood on Instagram.",
-      role: null,
-      process: ["Research the story", "Verify sources and claims", "Design the visual narrative"],
-      stack: null,
-      outcomes: null,
+    overview: {
+      facts: [
+        { label: "Project", value: "Sooch" },
+        { label: "Category", value: "Digital Media / Editorial" },
+        { label: "Type", value: "Independent Instagram Page" },
+        { label: "Focus", value: "Research, Fact-checking & Visual Storytelling" },
+        { label: "Status", value: "Live" },
+      ],
+      context: "An evidence-led editorial platform making current affairs, history, research and economic developments easier to understand through informative visual content.",
+      feature: 'An independent digital publication built around the philosophy of "Think Beyond the Headline", sharing research-backed stories through structured content series and Instagram carousels.',
     },
-    links: [{ label: "Instagram", url: null }],
+    caseStudy: {
+      problem: "In the fast-moving digital world, misinformation, sensational headlines, and information overload make it difficult to distinguish facts from opinions. Sooch aims to bridge this gap by making Indian affairs, history, research, and economic developments easier to understand.",
+      approach: 'Sooch is an evidence-led digital media and editorial platform built around the tagline "Think Beyond the Headline." It transforms complex information into research-backed, visually engaging Instagram content, focusing on facts, context, credible sources, and meaningful explanations.',
+      role: "I founded and manage Sooch, handling editorial strategy, topic research, fact-checking, content writing, visual storytelling, graphic design, and social media planning. I also develop its content identity and publishing strategy.",
+      process: [
+        "The Sunday 10: Weekly news and current affairs.",
+        "Sooch Unpacked: Historical events and their significance.",
+        "The Sooch Record: Investigations, organizations, research, and documented findings.",
+        "Sooch by Numbers: Markets, economy, and financial developments.",
+        "Each post follows a research → source verification → content structuring → visual design → publishing workflow.",
+      ],
+      stack: ["Adobe Express", "Canva", "Content Research & Fact-checking", "Visual Storytelling", "Instagram"],
+      outcomes: "Established a structured four-pillar editorial framework with a consistent weekly publishing schedule. Developed a recognizable content identity focused on evidence-based storytelling, historical awareness, research, and financial literacy, creating a foundation for an informed digital community.",
+    },
+    links: [{ label: "@sooch.in", url: "https://www.instagram.com/sooch.in/" }],
   },
 ];
 

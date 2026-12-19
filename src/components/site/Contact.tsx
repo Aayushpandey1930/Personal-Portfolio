@@ -1,3 +1,4 @@
+import contactCharacter from "@/assets/character-contact.png";
 import { ArrowUpRight } from "lucide-react";
 
 import { contact, profile } from "@/content/profile";
@@ -18,7 +19,7 @@ export function Contact() {
       <div className="container-page">
         <SectionLabel number="05">Get in touch</SectionLabel>
 
-        <div className="reveal mt-6 grid gap-10 rounded-3xl border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16 lg:p-12">
+        <div className="reveal mt-6 grid gap-10 rounded-3xl border bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_220px_320px] lg:gap-8 lg:p-12">
           <div>
             <h2
               id="contact-title"
@@ -55,6 +56,8 @@ export function Contact() {
               </p>
             )}
           </div>
+
+          <div aria-hidden className="flex items-center justify-center"><img src={contactCharacter} alt="" className="character-float h-56 w-auto max-w-full object-contain lg:h-96" /></div>
 
           <div>
             <p className="label-mono flex items-center gap-2 text-primary">

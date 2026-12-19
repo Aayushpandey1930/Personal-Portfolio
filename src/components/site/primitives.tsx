@@ -39,23 +39,26 @@ export function SectionIntro({
   title,
   description,
   headingId,
+  artwork,
 }: {
   number: string;
   label: string;
   title: ReactNode;
   description: ReactNode;
   headingId: string;
+  artwork?: ReactNode;
 }) {
   return (
     <div className="reveal rounded-2xl border bg-card px-6 py-7 md:px-8 md:py-8">
       <SectionLabel number={number}>{label}</SectionLabel>
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12">
+      <div className={cn("mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-12", artwork && "lg:grid-cols-[minmax(0,1fr)_180px_340px]")}>
         <h2
           id={headingId}
           className="heading-section max-w-[760px] text-[34px] text-foreground md:text-[44px] lg:text-[52px]"
         >
           {title}
         </h2>
+        {artwork && <div className="flex items-center justify-center">{artwork}</div>}
         <p className="text-[16px] leading-relaxed text-muted-foreground lg:text-[15px]">
           {description}
         </p>

@@ -1,3 +1,4 @@
+import projectCharacter from "@/assets/character-projects.png";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -103,6 +104,7 @@ export function Projects() {
         <SectionIntro
           number="02"
           label="Selected projects"
+          artwork={<img src={projectCharacter} alt="" className="character-float h-36 w-auto max-w-full object-contain lg:h-40" />}
           headingId="projects-title"
           title="Ideas made tangible."
           description="I combine research, creative thinking, design and development to turn ideas into thoughtful digital experiences from understanding user needs to building practical solutions with code."

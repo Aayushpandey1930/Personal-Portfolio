@@ -1,3 +1,4 @@
+import processCharacter from "@/assets/character-process.png";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Contact } from "@/components/site/Contact";
@@ -40,6 +41,16 @@ function Index() {
         <Skills />
         <Projects />
         <Learnings />
+        <section className="container-page py-14" aria-labelledby="process-title">
+          <div className="grid items-center gap-8 rounded-3xl border bg-card p-6 md:grid-cols-[1fr_220px] md:p-10">
+            <div>
+              <p className="label-mono text-primary">Behind the build</p>
+              <h2 id="process-title" className="display-sans mt-4 text-4xl text-foreground">My development process.</h2>
+              <p className="mt-4 max-w-xl text-muted-foreground">I start by understanding the problem, map the user experience, and plan reusable components before building and refining the interface.</p>
+            </div>
+            <img src={processCharacter} alt="" className="character-float mx-auto max-h-64 w-auto" />
+          </div>
+        </section>
         <Creative />
         <Contact />
       </main>

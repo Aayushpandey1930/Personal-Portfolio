@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-import heroImage from "@/assets/hero-portrait-clean.png";
+import heroImage from "@/assets/character-hero.png";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -61,19 +61,11 @@ export function Hero() {
             </div>
           </div>
 
-          <figure className="hero-image w-full rounded-2xl">
-            <img
-              src={heroImage}
-              alt="Illustrated portrait of Aayush Pandey"
-              width={1728}
-              height={2304}
-              fetchPriority="high"
-              decoding="async"
-              className="block h-auto w-full rounded-2xl object-contain"
-            />
-            <figcaption className="label-mono flex items-center justify-center px-2 py-2 text-[10px] text-foreground/80">
-              <span>A little space for big ideas.</span>
-            </figcaption>
+          <figure className="character-stage relative isolate flex w-full flex-col items-center overflow-hidden rounded-2xl">
+            <div aria-hidden className="character-halo absolute inset-0 -z-10" />
+            <div aria-hidden className="character-orbit absolute -z-10" />
+            <img src={heroImage} alt="Illustrated character of Aayush Pandey welcoming visitors" width={1728} height={2304} fetchPriority="high" decoding="async" className="character-float block w-full" />
+            <figcaption className="label-mono relative px-2 py-3 text-center text-[10px] text-foreground/80">A little space for big ideas.</figcaption>
           </figure>
         </div>
 
