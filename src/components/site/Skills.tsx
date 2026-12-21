@@ -1,3 +1,4 @@
+import wallCharacter from "@/assets/character-wall.png";
 import { Code2, Lightbulb, PenTool } from "lucide-react";
 
 import { skillGroups, type SkillGroup } from "@/content/profile";
@@ -21,6 +22,7 @@ export function Skills() {
         <SectionIntro
           number="01"
           label="My skills"
+          artwork={<img src={wallCharacter} alt="" className="character-float h-40 w-auto max-w-full object-contain md:h-48" />}
           headingId="skills-title"
           title="Design, code, and creative problem-solving."
           description="From responsive interfaces to the logic behind them: a toolkit I’m actively learning, building with and practising connecting visual craft, technical thinking and careful execution."

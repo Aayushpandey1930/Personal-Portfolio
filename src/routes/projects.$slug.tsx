@@ -1,3 +1,4 @@
+import { SoochGallery } from "@/components/site/SoochGallery";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
@@ -150,6 +151,7 @@ function ProjectPage() {
             </div>
           </div>
 
+          {project.slug === "sooch" && <SoochGallery />}
           <Link
             to="/projects/$slug"
             params={{ slug: next.slug }}
