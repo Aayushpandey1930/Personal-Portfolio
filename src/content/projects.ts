@@ -74,26 +74,40 @@ export const projects: Project[] = [
   {
     slug: "community-hero",
     title: "Community Hero",
-    tagline: "Small fixes, close to home.",
-    category: "Civic tech · Hyperlocal",
-    context: "Hackathon project",
-    summary:
-      "A hackathon project exploring hyperlocal problem-solving helping neighbourhoods surface everyday issues and work on them together.",
-    tags: ["Hackathon", "Hyperlocal", "Problem solving", "Community"],
+    tagline: "AI-powered civic tech.",
+    category: "Civic Tech / AI",
+    context: "Hackathon Project",
+    summary: "An AI-powered civic-tech prototype connecting citizens, communities, and authorities to report, classify, and track local issues.",
+    tags: ["Hackathon", "Civic Tech", "AI", "Full-stack Development"],
     visual: "community",
-    caseStudy: {
-      problem:
-        "Everyday neighbourhood problems are easy to notice and hard to act on. Community Hero explores how people nearby could raise and resolve them together.",
-      approach: null,
-      role: null,
-      process: null,
-      stack: null,
-      outcomes: null,
+    overview: {
+      facts: [
+        { label: "Project", value: "Community Hero" },
+        { label: "Type", value: "Hackathon Project" },
+        { label: "Domain", value: "Civic Tech / AI" },
+        { label: "Role", value: "Concept, UI/UX & Development" },
+        { label: "Development Tool", value: "Antigravity" },
+        { label: "AI Integration", value: "Google Gemini" },
+        { label: "Status", value: "Prototype" },
+      ],
+      context: "Citizens often struggle to report local civic issues, track complaints, and get timely responses from authorities.",
+      feature: "An AI-powered civic platform with issue classification, interactive maps, community verification, and administrative tools.",
     },
-    links: [
-      { label: "Source code", url: null },
-      { label: "Hackathon submission", url: null },
-    ],
+    caseStudy: {
+      problem: "Citizens often struggle to report local civic issues, track complaints, and get timely responses from authorities. Lack of transparency, fragmented reporting channels, and limited community participation make resolving public problems difficult.",
+      approach: "Community Hero is an AI-powered civic problem-solving platform that connects citizens, communities, and government authorities. Using Google Gemini AI, it analyzes reported issues, identifies their categories and severity, and helps route them to relevant departments. Interactive maps and community verification make issue tracking more transparent.",
+      role: "I worked on the project concept, product planning, UI/UX direction, and full-stack development. Using Antigravity as an AI-powered development environment, I built the application, integrated Gemini AI capabilities, structured the core features, and developed the user-facing experience.",
+      process: [
+        "Identify: Understand common civic problems and reporting challenges.",
+        "Design: Plan user journeys, dashboards, reporting flows, and platform architecture.",
+        "Develop: Build the application using Next.js, TypeScript, and Tailwind CSS with Antigravity.",
+        "Integrate: Implement Gemini AI for image-based issue analysis and conversational assistance.",
+        "Enhance: Add interactive maps, analytics, gamification, and administrative controls.",
+      ],
+      stack: ["Next.js 15 (App Router)", "TypeScript", "Tailwind CSS v4", "Google Gemini 1.5 Flash", "Leaflet.js & OpenStreetMap", "Recharts", "Firebase Auth", "Framer Motion", "Antigravity"],
+      outcomes: "Developed an AI-powered civic-tech application featuring automated issue classification, interactive mapping, community engagement, analytics, voice reporting, and an administrative dashboard. The project demonstrates how AI can simplify civic reporting and encourage collaborative problem-solving.",
+    },
+    links: [{ label: "Community Hero Repository", url: "https://github.com/Aayushpandey1930/community-hero?utm_source=chatgpt.com" }],
   },
   {
     slug: "sooch",
