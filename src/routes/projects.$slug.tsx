@@ -1,3 +1,4 @@
+import { useTextMotion } from "@/hooks/use-text-motion";
 import { SoochGallery } from "@/components/site/SoochGallery";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -74,6 +75,7 @@ function ProjectPage() {
   const { project } = Route.useLoaderData();
   const next = getNextProject(project.slug);
   useReveal([project.slug]);
+  useTextMotion([project.slug]);
 
   return (
     <>

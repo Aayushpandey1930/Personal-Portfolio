@@ -1,3 +1,4 @@
+import { useTextMotion } from "@/hooks/use-text-motion";
 import { Resume } from "@/components/site/Resume";
 import processCharacter from "@/assets/character-process.png";
 import { createFileRoute } from "@tanstack/react-router";
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useReveal();
+  useTextMotion();
   return (
     <>
       <SiteHeader home />

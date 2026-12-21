@@ -373,3 +373,29 @@
 
 .resume-card { background-image: none; }
 .resume-stage { background-image: radial-gradient(ellipse at center, var(--card), transparent 76%); }
+
+/* Text follows its position in the viewport as the reader scrolls. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main :is(h1, h2, h3, p):not(.label-mono):not(#introduction *) {
+      animation: portfolio-text-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+    @keyframes portfolio-text-rise {
+      from { transform: translateY(24px); }
+      to { transform: translateY(0); }
+    }
+  }
+}
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .text-motion-ready main [data-text-motion] {
+      transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+    }
+    .text-motion-ready main [data-text-motion]:not([data-text-visible]) {
+      opacity: 1;
+      transform: translateY(24px);
+    }
+  }
+}
