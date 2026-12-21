@@ -47,6 +47,7 @@ export const navItems = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "learnings", label: "Learnings" },
+  { id: "resume", label: "Resume" },
 ] as const;
 
 export type SkillGroup = {

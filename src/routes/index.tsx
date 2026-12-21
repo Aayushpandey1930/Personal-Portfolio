@@ -1,3 +1,4 @@
+import { Resume } from "@/components/site/Resume";
 import processCharacter from "@/assets/character-process.png";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -52,6 +53,7 @@ function Index() {
           </div>
         </section>
         <Creative />
+        <Resume />
         <Contact />
       </main>
       <SiteFooter />
