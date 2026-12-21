@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Contact } from "@/components/site/Contact";
 import { Creative } from "@/components/site/Creative";
+import { CreativeWorks } from "@/components/site/CreativeWorks";
 import { Hero } from "@/components/site/Hero";
 import { Learnings } from "@/components/site/Learnings";
 import { Projects } from "@/components/site/Projects";
@@ -53,6 +54,7 @@ function Index() {
           </div>
         </section>
         <Creative />
+        <CreativeWorks />
         <Resume />
         <Contact />
       </main>
