@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { creativeWorks } from "@/content/creative-works";
 
-const assets = import.meta.glob("/src/assets/{paytm-merchandise,gdgoc-carousel}/slide-*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const assets = import.meta.glob("/src/assets/{paytm-merchandise,sooch-nehru,gdgoc-carousel}/slide-*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const galleries = Object.entries(assets).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }));
 
 export function CreativeWorks() {
