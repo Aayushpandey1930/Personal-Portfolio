@@ -399,3 +399,13 @@
     }
   }
 }
+
+/* Rounded pointer for mouse and trackpad users. */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, [role="button"], summary, select, label {
+    cursor: url("/rounded-cursor.svg") 5 4, auto;
+  }
+  input, textarea, [contenteditable="true"] {
+    cursor: text;
+  }
+}
