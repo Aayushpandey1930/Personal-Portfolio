@@ -5,6 +5,35 @@ import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
+function FlipText({ text }: { text: string }) {
+  let characterIndex = 0;
+  const parts = text.split(/(\s+)/);
+
+  return (
+    <span aria-hidden="true" className="hero-flip-copy">
+      {parts.map((part, partIndex) => {
+        if (/^\s+$/.test(part)) return part;
+        return (
+          <span className="hero-flip-word" key={partIndex}>
+            {Array.from(part).map((character) => {
+              const index = characterIndex++;
+              return (
+                <span
+                  className="hero-flip-char"
+                  key={index}
+                  style={{ "--flip-delay": index * 10 + "ms" } as React.CSSProperties}
+                >
+                  {character}
+                </span>
+              );
+            })}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function Hero() {
   return (
     <section
@@ -36,8 +65,8 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="mt-7 max-w-[590px] text-[17px] leading-[1.6] text-muted-foreground lg:mt-9 lg:text-[18px]">
-              {profile.heroIntro}
+            <p aria-label={profile.heroIntro} className="mt-7 max-w-[590px] text-[17px] leading-[1.6] text-muted-foreground lg:mt-9 lg:text-[18px]">
+              <FlipText text={profile.heroIntro} />
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <a

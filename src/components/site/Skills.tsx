@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import wallCharacter from "@/assets/character-wall.png";
 import canvaLogo from "@/assets/skill-logos/canva.png";
 import adobeExpressLogo from "@/assets/skill-logos/adobe-express.png";
@@ -45,6 +45,41 @@ function FallingTools({ tools }: { tools: NonNullable<SkillGroup["tools"]> }) {
 
 export function Skills() {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const cardRefs = useRef(new Map<string, HTMLButtonElement>());
+  const previousRects = useRef<Map<string, DOMRect> | null>(null);
+
+  useLayoutEffect(() => {
+    const before = previousRects.current;
+    if (!before) return;
+    previousRects.current = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    cardRefs.current.forEach((element, id) => {
+      const previous = before.get(id);
+      if (!previous) return;
+      element.getAnimations().forEach((animation) => animation.cancel());
+      const next = element.getBoundingClientRect();
+      const dx = previous.left - next.left;
+      const dy = previous.top - next.top;
+      const sx = previous.width / next.width;
+      const sy = previous.height / next.height;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .01) return;
+      element.animate(
+        [
+          { transform: "translate(" + dx + "px, " + dy + "px) scale(" + sx + ", " + sy + ")" },
+          { transform: "translate(0, 0) scale(1, 1)" },
+        ],
+        { duration: 680, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    });
+  }, [expanded]);
+
+  const toggleCard = (title: string) => {
+    previousRects.current = new Map(
+      Array.from(cardRefs.current, ([id, element]) => [id, element.getBoundingClientRect()] as const),
+    );
+    setExpanded((current) => current === title ? null : title);
+  };
 
   return (
     <section
@@ -69,14 +104,22 @@ export function Skills() {
             return (
               <li
                 key={group.title}
-                className={"skills-card reveal min-w-0 transition-[grid-column] duration-300 " + (isExpanded ? "md:col-span-2" : "")}
+                ref={(element) => {
+                  if (element) {
+                    const button = element.querySelector("button");
+                    if (button) cardRefs.current.set(group.title, button);
+                  } else {
+                    cardRefs.current.delete(group.title);
+                  }
+                }}
+                className={"skills-card reveal min-w-0 " + (isExpanded ? "md:col-span-2" : "")}
                 style={{ "--reveal-delay": i * 90 + "ms" } as React.CSSProperties}
               >
                 <button
                   type="button"
                   aria-expanded={isExpanded}
-                  onClick={() => setExpanded(isExpanded ? null : group.title)}
-                  className={"group flex h-full min-h-[300px] w-full flex-col rounded-2xl border bg-surface p-6 text-left transition-[min-height,background-color,border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--shadow-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:p-7 " + (isExpanded ? "min-h-[390px] border-primary/40 bg-card md:min-h-[420px]" : "")}
+                  onClick={() => toggleCard(group.title)}
+                  className={"group flex h-full min-h-[300px] w-full flex-col rounded-2xl border bg-surface p-6 text-left transition-[background-color,border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--shadow-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:p-7 " + (isExpanded ? "min-h-[390px] border-primary/40 bg-card md:min-h-[420px]" : "")}
                 >
                   <div className="flex w-full items-start justify-between">
                     <Icon aria-hidden className="size-5 text-primary" strokeWidth={1.6} />

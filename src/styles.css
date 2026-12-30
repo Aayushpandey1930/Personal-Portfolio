@@ -492,3 +492,21 @@
 @media (prefers-reduced-motion: reduce) {
   .skill-tool-chip { animation: none; opacity: 1; transform: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-flip-copy { perspective: 850px; }
+  .hero-flip-word { display: inline-block; white-space: nowrap; }
+  .hero-flip-char {
+    display: inline-block;
+    transform: rotateX(-88deg) translateY(7px);
+    transform-origin: 50% 72%;
+    backface-visibility: hidden;
+    animation: hero-character-flip 540ms cubic-bezier(.2,.75,.25,1) both;
+    animation-delay: calc(120ms + var(--flip-delay, 0ms));
+  }
+  @keyframes hero-character-flip {
+    0% { opacity: 0; transform: rotateX(-88deg) translateY(7px); }
+    68% { opacity: 1; transform: rotateX(8deg) translateY(-1px); }
+    100% { opacity: 1; transform: rotateX(0) translateY(0); }
+  }
+}
