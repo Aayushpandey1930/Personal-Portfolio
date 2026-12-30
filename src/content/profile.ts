@@ -55,6 +55,7 @@ export type SkillGroup = {
   title: string;
   description: string;
   tags: string[];
+  tools: { name: string; slug: string; color: string }[];
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -64,6 +65,11 @@ export const skillGroups: SkillGroup[] = [
     description:
       "Exploring visual systems, interface clarity and user-centred design from first wireframes to clickable prototypes.",
     tags: ["Figma", "UI / UX", "Wireframing", "Prototyping", "Visual & graphic design"],
+    tools: [
+      { name: "Figma", slug: "figma", color: "F24E1E" },
+      { name: "Canva", slug: "canva", color: "00C4CC" },
+      { name: "Adobe Express", slug: "adobeexpress", color: "FF0000" },
+    ],
   },
   {
     icon: "code",
@@ -80,6 +86,17 @@ export const skillGroups: SkillGroup[] = [
       "SQL · MySQL · PostgreSQL",
       "Git & GitHub",
     ],
+    tools: [
+      { name: "HTML5", slug: "html5", color: "E34F26" },
+      { name: "CSS3", slug: "css3", color: "1572B6" },
+      { name: "JavaScript", slug: "javascript", color: "F7DF1E" },
+      { name: "React", slug: "react", color: "61DAFB" },
+      { name: "Node.js", slug: "nodedotjs", color: "5FA04E" },
+      { name: "Express", slug: "express", color: "000000" },
+      { name: "Python", slug: "python", color: "3776AB" },
+      { name: "PostgreSQL", slug: "postgresql", color: "4169E1" },
+      { name: "GitHub", slug: "github", color: "181717" },
+    ],
   },
   {
     icon: "bulb",
@@ -93,6 +110,11 @@ export const skillGroups: SkillGroup[] = [
       "Algorithms",
       "LeetCode practice",
       "Research & analysis",
+    ],
+    tools: [
+      { name: "C++", slug: "cplusplus", color: "00599C" },
+      { name: "Python", slug: "python", color: "3776AB" },
+      { name: "LeetCode", slug: "leetcode", color: "FFA116" },
     ],
   },
 ];

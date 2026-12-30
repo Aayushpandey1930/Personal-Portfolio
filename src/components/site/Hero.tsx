@@ -26,10 +26,10 @@ export function Hero() {
             </p>
 
             <h1 id="hero-title" className="mt-7 text-foreground">
-              <span className="display-sans font-bold block text-[42px] sm:text-[60px] lg:text-[76px] xl:text-[86px]">
+              <span className="hero-title-line hero-title-line-first display-sans font-bold block text-[42px] sm:text-[60px] lg:text-[76px] xl:text-[86px]">
                 Hi, I’m Aayush Pandey.
               </span>
-              <span className="display-serif font-medium mt-1 block text-[48px] text-primary sm:text-[68px] lg:text-[86px] xl:text-[98px]">
+              <span className="hero-title-line hero-title-line-second display-serif font-medium mt-1 block text-[48px] text-primary sm:text-[68px] lg:text-[86px] xl:text-[98px]">
                 I turn curiosity
                 <br />
                 into things.

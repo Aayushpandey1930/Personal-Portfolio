@@ -1,5 +1,9 @@
+import { useState } from "react";
 import wallCharacter from "@/assets/character-wall.png";
-import { Code2, Lightbulb, PenTool } from "lucide-react";
+import canvaLogo from "@/assets/skill-logos/canva.png";
+import adobeExpressLogo from "@/assets/skill-logos/adobe-express.png";
+import cssLogo from "@/assets/skill-logos/css3.png";
+import { Code2, Lightbulb, PenTool, Sparkles } from "lucide-react";
 
 import { skillGroups, type SkillGroup } from "@/content/profile";
 
@@ -11,7 +15,37 @@ const icons: Record<SkillGroup["icon"], typeof PenTool> = {
   bulb: Lightbulb,
 };
 
+const providedToolLogos: Record<string, string> = {
+  canva: canvaLogo,
+  adobeexpress: adobeExpressLogo,
+  css3: cssLogo,
+};
+
+function FallingTools({ tools }: { tools: NonNullable<SkillGroup["tools"]> }) {
+  return (
+    <div className="skill-tool-rain mt-6 flex min-h-[124px] flex-wrap content-center justify-center gap-2.5" aria-label="Tools and technologies">
+      {tools.map((tool, index) => (
+        <span
+          key={tool.name}
+          className="skill-tool-chip"
+          style={{ "--tool-delay": index * 70 + "ms" } as React.CSSProperties}
+        >
+          <img
+            src={providedToolLogos[tool.slug] ?? "https://cdn.simpleicons.org/" + tool.slug + "/" + tool.color}
+            alt=""
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+          <span>{tool.name}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Skills() {
+  const [expanded, setExpanded] = useState<string | null>(null);
+
   return (
     <section
       id="skills"
@@ -31,26 +65,33 @@ export function Skills() {
         <ul className="mt-6 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-6">
           {skillGroups.map((group, i) => {
             const Icon = icons[group.icon];
+            const isExpanded = expanded === group.title;
             return (
               <li
                 key={group.title}
-                className="skills-card reveal flex flex-col rounded-2xl border bg-surface p-6 transition-colors hover:border-border-strong lg:p-7"
-                style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
+                className={"skills-card reveal min-w-0 transition-[grid-column] duration-300 " + (isExpanded ? "md:col-span-2" : "")}
+                style={{ "--reveal-delay": i * 90 + "ms" } as React.CSSProperties}
               >
-                <Icon aria-hidden className="size-5 text-primary" strokeWidth={1.6} />
-                <h3 className="mt-6 text-[21px] tracking-tight text-foreground md:mt-8">
-                  {group.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                  {group.description}
-                </p>
-                <ul aria-label={`${group.title} tools`} className="mt-auto flex flex-wrap gap-2 pt-7">
-                  {group.tags.map((t) => (
-                    <li key={t}>
-                      <Tag>{t}</Tag>
-                    </li>
-                  ))}
-                </ul>
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpanded(isExpanded ? null : group.title)}
+                  className={"group flex h-full min-h-[300px] w-full flex-col rounded-2xl border bg-surface p-6 text-left transition-[min-height,background-color,border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[var(--shadow-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:p-7 " + (isExpanded ? "min-h-[390px] border-primary/40 bg-card md:min-h-[420px]" : "")}
+                >
+                  <div className="flex w-full items-start justify-between">
+                    <Icon aria-hidden className="size-5 text-primary" strokeWidth={1.6} />
+                    <span className={"grid size-8 place-items-center rounded-full border text-muted-foreground transition-transform duration-300 " + (isExpanded ? "rotate-45 border-primary text-primary" : "")}>
+                      <Sparkles aria-hidden className="size-4" />
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-[21px] tracking-tight text-foreground md:mt-8">{group.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{group.description}</p>
+                  {isExpanded && group.tools && <FallingTools key={group.title} tools={group.tools} />}
+                  <div aria-label={group.title + " skills"} className="mt-auto flex w-full flex-wrap gap-2 pt-7">
+                    {group.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+                  </div>
+                  <span className="mt-4 self-end label-mono text-primary">{isExpanded ? "Click to close" : "Explore tools"}</span>
+                </button>
               </li>
             );
           })}
