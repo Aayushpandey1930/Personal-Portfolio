@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -68,7 +69,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
       )}
     >
       <div className="container-page">
-        <div className="flex h-[76px] items-center justify-between gap-6 md:h-24">
+        <div className="flex h-[76px] items-center justify-between gap-3 md:h-24 md:gap-6">
           {home ? (
             <a href="#introduction" aria-label="Aayush Pandey — back to introduction" className="rounded-full">
               <LogoContent />
@@ -79,9 +80,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
             </Link>
           )}
 
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-3 md:gap-8">
             <nav aria-label="Primary" className="hidden md:block">
-              <ul className="flex items-center gap-8">
+              <ul className="flex items-center gap-3 md:gap-8">
                 {navItems.map((item) => (
                   <li key={item.id}>
                     <SectionLink
@@ -96,6 +97,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
                 ))}
               </ul>
             </nav>
+            <ThemeToggle />
             <SectionLink
               id="contact"
               home={home}
